@@ -19,11 +19,29 @@ class Test implements IDto {
 $test = new Test();
 $test->firstName = 'William';
 $test->lastName = 'Okano';
+$test->age = 28;
 
-print_r($test->getProperties());
-print_r($test->getChangedProperties());
+print_r($test->getProperties()); // ['firstName' => 'William', 'lastName' => 'Okano', 'age' => 28]
+print_r($test->getChangedProperties()); // ['firstName' => 'William', 'lastName' => 'Okano', 'age' => 28]
+
+$test->cleanProperty('lastName');
+print_r($test->getProperties()); // ['firstName' => 'William', 'lastName' => 'Okano', 'age' => 28]
+print_r($test->getChangedProperties()); // ['firstName' => 'William', 'age' => 28]
 
 $test->cleanAll();
-print_r($test->getProperties());
-print_r($test->getChangedProperties());
+print_r($test->getProperties()); // ['firstName' => 'William', 'lastName' => 'Okano', 'age' => 28]
+print_r($test->getChangedProperties()); // []
+
+unset($test->firstName);
+print_r($test->getProperties()); // ['lastName' => 'Okano', 'age' => 28]
+
+$test->delete('age');
+print_r($test->getProperties()); // ['lastName' => 'Okano']
 ```
+
+# Methods
+## fill($data, $replace)
+Set an array of new data to the DTO object. `$data` should be property => value If replace is set to `false`, it will merge the existing one with the new ones and if set to `false` it will replace.
+
+## set($property, $value)
+Set new data to the DTO object.
