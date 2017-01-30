@@ -6,7 +6,7 @@ This DTO aims to help you to manage your DTO's.
 
 To create a DTO, just delete all your properties and add our trait to your class.
 
-*Notice* that you don't need to add the interface, but if you need to check if the class implements the DTO's methods, just add the `implements IDto` to your classe so you don't need a lot of weird and conditionals to check if the DTO is implemented or not.
+*Notice* that you don't need to add the interface, but if you need to check if the class implements the DTO's methods, just add the `implements IDto` to your classe so you don't need to do a lot of weird stuff and conditionals to check if the DTO is implemented or not.
 
 ```php
 use Katapoka\Katapoka\Dto;
